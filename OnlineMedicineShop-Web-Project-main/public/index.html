@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare - Online Medicine Shop</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="logo1.png" alt="PharmaCare Logo">
+                <span>PharmaCare</span>
+            </div>
+            <div class="user-info" id="userInfo">
+                <button class="btn btn-primary" onclick="showLogin()">Login</button>
+            </div>
+        </header>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section">
+            <h2>Login to PharmaCare</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password">
+                </div>
+                <button class="btn btn-primary" onclick="login()" style="width: 100%;">Login</button>
+                <button class="btn btn-secondary" onclick="showRegister()" style="width: 100%; margin-top: 10px;">Register New Account</button>
+                <p style="margin-top: 15px; text-align: center; color: #666; font-size: 14px;">
+                    Demo: admin/admin123 or user/user123
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Section -->
+        <div id="registerSection" class="login-section hidden">
+            <h2>Register Account</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Choose password">
+                </div>
+                <button class="btn btn-success" onclick="register()" style="width: 100%;">Create Account</button>
+                <button class="btn btn-secondary" onclick="showLogin()" style="width: 100%; margin-top: 10px;">Back to Login</button>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="admin-panel hidden">
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button class="btn btn-secondary" onclick="showAdminProducts()">Manage Products</button>
+                <button class="btn btn-secondary" onclick="showAdminUsers()">View Users</button>
+            </div>
+
+            <div id="adminProductSection">
+                <h2>Admin Panel - Manage Products</h2>
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product name">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDesc" placeholder="Enter description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="productPrice" placeholder="Enter price" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="productStock" placeholder="Enter stock quantity">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory">
+                        <option value="Pain Relief">Pain Relief</option>
+                        <option value="Cold & Flu">Cold & Flu</option>
+                        <option value="Vitamins">Vitamins</option>
+                        <option value="First Aid">First Aid</option>
+                        <option value="Antibiotics">Antibiotics</option>
+                    </select>
+                </div>
+                <button class="btn btn-success" onclick="addProduct()">Add Product</button>
+
+                <h3 style="margin-top: 30px;">Current Products</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductList"></tbody>
+                </table>
+            </div>
+
+            <div id="adminUserSection" class="hidden">
+                <h2>Registered Users</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUserList"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Shop Section -->
+        <div id="shopSection" class="shop-section hidden">
+            <h2>Browse Medicines</h2>
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="Search medicines..." onkeyup="filterProducts()">
+                <select id="categoryFilter" onchange="filterProducts()">
+                    <option value="">All Categories</option>
+                    <option value="Pain Relief">Pain Relief</option>
+                    <option value="Cold & Flu">Cold & Flu</option>
+                    <option value="Vitamins">Vitamins</option>
+                    <option value="First Aid">First Aid</option>
+                    <option value="Antibiotics">Antibiotics</option>
+                </select>
+            </div>
+            <div id="productsGrid" class="products-grid"></div>
+        </div>
+
+        <!-- Cart Section -->
+        <div id="cartSection" class="cart-section hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Shopping Cart</h2>
+                <button class="btn btn-secondary" onclick="backToShop()">Back to Shop</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total hidden" id="cartTotal">
+                <h3>Total: $<span id="totalAmount">0.00</span></h3>
+                <button class="btn btn-success" onclick="proceedToPayment()" style="margin-top: 15px;">Proceed to Payment</button>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div id="paymentSection" class="cart-section hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Payment</h2>
+                <button class="btn btn-secondary" onclick="backToCart()">Back to Cart</button>
+            </div>
+           
+            <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px;">Order Summary</h3>
+                <div id="orderSummary"></div>
+                <div style="border-top: 2px solid #0891b2; margin-top: 15px; padding-top: 15px;">
+                    <h3 style="color: #0891b2;">Total: $<span id="paymentTotal">0.00</span></h3>
+                </div>
+            </div>
+            <div class="payment-card-icon">Credit Card</div>
+            <div class="login-form" style="max-width: 500px;">
+                <h3 style="margin-bottom: 20px;">Credit Card Information</h3>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cardCVV" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="processPayment()" style="width: 100%; margin-top: 20px; font-size: 16px;">
+                    Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
